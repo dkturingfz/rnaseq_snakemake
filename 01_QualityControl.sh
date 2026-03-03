@@ -1,4 +1,8 @@
 #!/usr/bin/env bash
+set -Eeuo pipefail
+IFS=$'\n\t'
+trap 'echo "[ERROR] 01_QualityControl.sh failed at line $LINENO"; exit 1' ERR
+
 # ============================================================
 # 01_QualityControl.sh - Complete quality control pipeline
 # Usage: ./01_QualityControl.sh [start_mode] [project]
@@ -33,7 +37,10 @@ if [[ -z "$PROJECT" ]]; then
 fi
 
 # --- Paths ---
-PROJECT_DIR="../02_projects/$PROJECT"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+
+PROJECT_DIR="$ROOT_DIR/02_projects/$PROJECT"
 SAMPLE_INFO="$PROJECT_DIR/sample_info.csv"
 RAW_DATA_DIR="$PROJECT_DIR/RawData"
 CLEAN_DATA_DIR="$PROJECT_DIR/CleanData"
@@ -227,7 +234,7 @@ run_multiqc() {
 # --- Main Pipeline ---
 echo "============================================"
 echo "🧬 RNA-seq Quality Control Pipeline"
-============================================
+echo "============================================"
 echo "Start mode: $START_MODE"
 echo "Project: $PROJECT"
 echo "Threads: $THREADS"
