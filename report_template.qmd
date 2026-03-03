@@ -1,0 +1,52 @@
+---
+title: "RNA-seq 分析报告（框架）"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    theme: cosmo
+  pdf:
+    toc: true
+    toc-depth: 3
+fontsize: 11pt
+lang: zh
+params:
+  project: "snXXXXXX"
+  genome: "hg38"
+---
+
+# 项目概览
+
+- 项目：`{{< param project >}}`
+- 参考基因组：`{{< param genome >}}`
+- 本报告为**框架模板**（占位图/段落），用于后续自动嵌入实际产出。
+
+# 样本与测序概况
+
+- 在 `02_projects/<project>/sample_info.csv` 中定义样本及分组。
+- Salmon 的 `quantification_summary.csv` 记录 `libType` 与映射率。后续可在此处自动插入简表。
+
+# 质量控制（QC）
+
+- FastQC/MultiQC 报告见 `Results/Reports/multiqc_report.html`。
+- 后续可在此处插入关键指标的概览表。
+
+# 表达定量与差异分析
+
+## PCA / 距离热图（DESeq2）
+（占位：包含 `PCA_plot*.pdf`、`Sample_distance_heatmap*.pdf`）
+
+## 火山图（DESeq2 / edgeR）
+（占位：包含 `Volcano_DESeq2*.pdf`、`Volcano_edgeR*.pdf`）
+
+## Top 基因热图（DESeq2）
+（占位：包含 `Top_genes_heatmap*.pdf`）
+
+# 富集分析与交集（Extras）
+
+- `04_Extras.sh` 一键生成：Venn、GSEA（Hallmark/KEGG/GO via fgsea，本地 GMT）、decoupleR 活性分数。
+- 结果位于 `Results/Extras/`，可在此处自动 include 对应 PDF 与表格。
+
+# 运行环境
+
+- `Results/versions.txt` 与各步骤 `run_meta.txt`。
